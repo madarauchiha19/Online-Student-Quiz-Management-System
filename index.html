@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>⚡Quiz - Online Assessment</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="loginScreen" class="screen active">
+        <h1>⚡Quiz Portal</h1>
+        <p>Enter your name to begin assessment</p>
+        <input type="text" id="username" placeholder="Enter Your Name">
+        <button onclick="startQuiz()">Start Assessment</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizScreen" class="screen">
+        <h1>⚡Quiz Assessment</h1>
+
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+
+        <div id="questionNumber"></div>
+        <div id="questionBox"></div>
+
+        <div class="btn-group">
+            <button onclick="prevQuestion()">Previous</button>
+            <button onclick="bookmarkQuestion()">Bookmark</button>
+            <button onclick="nextQuestion()">Next</button>
+        </div>
+
+        <div id="bookmarkList"></div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultScreen" class="screen">
+        <div class="result-box">
+            <h1>Assessment Completed 🎉</h1>
+            <p id="finalUser"></p>
+            <div class="score" id="finalScore"></div>
+            <p id="grade"></p>
+            <button onclick="restartQuiz()">Take Again</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<!-- Review Modal -->
+<div id="reviewModal" class="modal">
+    <div class="modal-content">
+        <h2>Review Before Submit</h2>
+        <p id="reviewText"></p>
+
+        <div id="bookmarkButtons"></div>
+
+        <div class="modal-buttons">
+            <button onclick="closeModal()">Cancel</button>
+            <button onclick="confirmSubmit()">Submit Test</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
